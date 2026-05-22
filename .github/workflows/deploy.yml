@@ -21,10 +21,7 @@ jobs:
 
       - name: Deploy to S3
         run: |
-          aws s3 sync . s3://${{ secrets.S3_BUCKET }} \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --delete
+          aws s3 cp car_website.html s3://${{ secrets.S3_BUCKET }}/index.html
 
       - name: Invalidate CloudFront cache
         run: |
